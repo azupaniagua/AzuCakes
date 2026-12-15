@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="AzuCakes/AzuCakes.csproj" />
+  <Project Path="AzuCakesBIZ/AzuCakesBIZ.csproj" />
+  <Project Path="AzuCakesWeb/AzuCakesWeb.csproj" />
+</Solution>

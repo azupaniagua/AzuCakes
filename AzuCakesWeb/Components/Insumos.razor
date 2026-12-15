@@ -1,0 +1,86 @@
+﻿@page "/insumos"
+
+<PageTitle>Insumos</PageTitle>
+
+<h1>Insumos</h1>
+
+<div class="card p-3 mb-4">
+    <h5>Agregar insumo</h5>
+    <div class="row g-2">
+        <div class="col-md-4">
+            <label class="form-label">Nombre</label>
+            <input class="form-control" @bind="nuevoNombre" />
+        </div>
+        <div class="col-md-2">
+            <label class="form-label">Unidad</label>
+            <select class="form-select" @bind="nuevaUnidad">
+                <option value="gr">gr</option>
+                <option value="ml">ml</option>
+                <option value="unidad">unidad</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Cantidad del paquete</label>
+            <input type="number" class="form-control" @bind="nuevaCantidad" />
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Precio del paquete ($)</label>
+            <input type="number" class="form-control" @bind="nuevoPrecio" />
+        </div>
+    </div>
+    <button class="btn btn-primary mt-3" @onclick="Agregar">Agregar</button>
+    <p class="text-danger mt-2">@mensaje</p>
+</div>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Insumo</th>
+            <th>Paquete</th>
+            <th>Precio</th>
+            <th>Precio por unidad</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (Insumo ins in insumos)
+        {
+            <tr>
+                <td>@ins.Nombre</td>
+                <td>@ins.CantidadPaquete @ins.Unidad</td>
+                <td>$@(ins.PrecioPaquete.ToString("N0"))</td>
+                <td>$@(ins.PrecioPorUnidad().ToString("N2"))</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@code {
+    private List<Insumo> insumos = new List<Insumo>
+    {
+        new Insumo("Harina", "gr", 1000, 1800),
+        new Insumo("Huevo", "unidad", 1, 300),
+        new Insumo("Azúcar", "gr", 1000, 1500)
+    };
+
+    private string nuevoNombre = "";
+    private string nuevaUnidad = "gr";
+    private decimal nuevaCantidad;
+    private decimal nuevoPrecio;
+    private string mensaje = "";
+
+    private void Agregar()
+    {
+        if (nuevoNombre == "" || nuevaCantidad <= 0 || nuevoPrecio <= 0)
+        {
+            mensaje = "Completá todos los campos con valores mayores a 0.";
+            return;
+        }
+
+        insumos.Add(new Insumo(nuevoNombre, nuevaUnidad, nuevaCantidad, nuevoPrecio));
+
+        nuevoNombre = "";
+        nuevaCantidad = 0;
+        nuevoPrecio = 0;
+        mensaje = "";
+    }
+}
