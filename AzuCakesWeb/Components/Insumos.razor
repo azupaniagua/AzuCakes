@@ -55,12 +55,13 @@
 </table>
 
 @code {
-    private List<Insumo> insumos = new List<Insumo>
+    private InsumoRepositorio repositorio = new InsumoRepositorio("insumos.json");
+    private List<Insumo> insumos = new List<Insumo>();
+
+    protected override void OnInitialized()
     {
-        new Insumo("Harina", "gr", 1000, 1800),
-        new Insumo("Huevo", "unidad", 1, 300),
-        new Insumo("Azúcar", "gr", 1000, 1500)
-    };
+        insumos = repositorio.Cargar();
+    }
 
     private string nuevoNombre = "";
     private string nuevaUnidad = "gr";
@@ -77,7 +78,7 @@
         }
 
         insumos.Add(new Insumo(nuevoNombre, nuevaUnidad, nuevaCantidad, nuevoPrecio));
-
+        repositorio.Guardar(insumos);
         nuevoNombre = "";
         nuevaCantidad = 0;
         nuevoPrecio = 0;

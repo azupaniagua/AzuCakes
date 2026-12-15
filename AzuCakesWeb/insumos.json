@@ -1,0 +1,20 @@
+[
+  {
+    "Nombre": "Manteca",
+    "Unidad": "gr",
+    "CantidadPaquete": 200,
+    "PrecioPaquete": 3000
+  },
+  {
+    "Nombre": "Leche",
+    "Unidad": "ml",
+    "CantidadPaquete": 1000,
+    "PrecioPaquete": 2500
+  },
+  {
+    "Nombre": "Harina",
+    "Unidad": "gr",
+    "CantidadPaquete": 1000,
+    "PrecioPaquete": 2000
+  }
+]
