@@ -10,8 +10,8 @@ namespace AzuCakes
         public string Unidad { get; set; }
         public decimal CantidadPaquete { get; set; }
         public decimal PrecioPaquete { get; set; }
-        
-        public Insumo (string nombre, string unidad, decimal cantidadPaquete, decimal precioPaquete)
+
+        public Insumo( string nombre, string unidad, decimal cantidadPaquete, decimal precioPaquete)
         {
             Nombre = nombre;
             Unidad = unidad;
@@ -28,5 +28,6 @@ namespace AzuCakes
         {
             return PrecioPorUnidad() * cantidadUsada;
         }
+
     }
 }

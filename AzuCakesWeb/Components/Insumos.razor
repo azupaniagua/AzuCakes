@@ -5,7 +5,7 @@
 <h1>Insumos</h1>
 
 <div class="card p-3 mb-4">
-    <h5>Agregar insumo</h5>
+    <h5>@(editando == null ? "Agregar insumo" : "Editar insumo")</h5>
     <div class="row g-2">
         <div class="col-md-4">
             <label class="form-label">Nombre</label>
@@ -28,7 +28,15 @@
             <input type="number" class="form-control" @bind="nuevoPrecio" />
         </div>
     </div>
-    <button class="btn btn-primary mt-3" @onclick="Agregar">Agregar</button>
+    <div class="mt-3">
+        <button class="btn btn-primary" @onclick="GuardarInsumo">
+            @(editando == null ? "Agregar" : "Guardar cambios")
+        </button>
+        @if (editando != null)
+        {
+            <button class="btn btn-secondary ms-2" @onclick="LimpiarFormulario">Cancelar</button>
+        }
+    </div>
     <p class="text-danger mt-2">@mensaje</p>
 </div>
 
@@ -39,6 +47,7 @@
             <th>Paquete</th>
             <th>Precio</th>
             <th>Precio por unidad</th>
+            <th></th>
         </tr>
     </thead>
     <tbody>
@@ -49,6 +58,10 @@
                 <td>@ins.CantidadPaquete @ins.Unidad</td>
                 <td>$@(ins.PrecioPaquete.ToString("N0"))</td>
                 <td>$@(ins.PrecioPorUnidad().ToString("N2"))</td>
+                <td>
+                    <button class="btn btn-sm btn-outline-primary" @onclick="() => Editar(ins)">Editar</button>
+                    <button class="btn btn-sm btn-outline-danger ms-1" @onclick="() => Eliminar(ins)">Eliminar</button>
+                </td>
             </tr>
         }
     </tbody>
@@ -58,10 +71,7 @@
     private InsumoRepositorio repositorio = new InsumoRepositorio("insumos.json");
     private List<Insumo> insumos = new List<Insumo>();
 
-    protected override void OnInitialized()
-    {
-        insumos = repositorio.Cargar();
-    }
+    private Insumo? editando = null;
 
     private string nuevoNombre = "";
     private string nuevaUnidad = "gr";
@@ -69,7 +79,12 @@
     private decimal nuevoPrecio;
     private string mensaje = "";
 
-    private void Agregar()
+    protected override void OnInitialized()
+    {
+        insumos = repositorio.Cargar();
+    }
+
+    private void GuardarInsumo()
     {
         if (nuevoNombre == "" || nuevaCantidad <= 0 || nuevoPrecio <= 0)
         {
@@ -77,9 +92,48 @@
             return;
         }
 
-        insumos.Add(new Insumo(nuevoNombre, nuevaUnidad, nuevaCantidad, nuevoPrecio));
+        if (editando == null)
+        {
+            insumos.Add(new Insumo(nuevoNombre, nuevaUnidad, nuevaCantidad, nuevoPrecio));
+        }
+        else
+        {
+            editando.Nombre = nuevoNombre;
+            editando.Unidad = nuevaUnidad;
+            editando.CantidadPaquete = nuevaCantidad;
+            editando.PrecioPaquete = nuevoPrecio;
+        }
+
         repositorio.Guardar(insumos);
+        LimpiarFormulario();
+    }
+
+    private void Editar(Insumo ins)
+    {
+        editando = ins;
+        nuevoNombre = ins.Nombre;
+        nuevaUnidad = ins.Unidad;
+        nuevaCantidad = ins.CantidadPaquete;
+        nuevoPrecio = ins.PrecioPaquete;
+        mensaje = "";
+    }
+
+    private void Eliminar(Insumo ins)
+    {
+        insumos.Remove(ins);
+        repositorio.Guardar(insumos);
+
+        if (editando == ins)
+        {
+            LimpiarFormulario();
+        }
+    }
+
+    private void LimpiarFormulario()
+    {
+        editando = null;
         nuevoNombre = "";
+        nuevaUnidad = "gr";
         nuevaCantidad = 0;
         nuevoPrecio = 0;
         mensaje = "";
